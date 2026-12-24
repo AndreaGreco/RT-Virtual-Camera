@@ -9,6 +9,10 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+The saved camera addresses are now encrypted, the app shows what the virtual camera is sending, and the installer can be verified.
+
+> **Upgrade note:** the app and `VCamSampleSource.dll` changed together. The MSI takes care of it (it stops the Frame Server for you); if you deploy by hand with `deploy_vcam.ps1`, update both and restart the *Windows Camera Frame Server* service.
+
 ### Added
 - **Confirmation before closing the app.** Closing the main window now asks first; Windows shutdown/logoff is not held up by the prompt.
 - **See what the virtual camera is sending.** While the virtual camera runs, the video panel now shows the live picture instead of the "Virtual Camera started" banner. It reuses the frames already decoded for the camera (no second connection to the IP camera), refreshes up to 15 times per second, and does no work at all while the app is minimized.
@@ -17,9 +21,17 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 - **Camera addresses are now encrypted on disk.** The last-used address and the address history, which may contain the camera's user name and password, are stored in `settings.json` encrypted with Windows data protection (DPAPI) for the current Windows user. Existing settings are converted automatically at the first start. If you go back to an older version, you have to type the address again.
-- **The camera address no longer leaves the app.** It used to be passed to Windows as a property of the virtual camera, although it wasn't needed there; now only the app knows it.
+- **The camera address no longer leaves the app.** It used to be passed to Windows as a property of the virtual camera, although it wasn't needed there; now only the app knows it. If you keep the camera registered when the app closes, it is restarted once at the first start after the update, to remove the old address: an app that is using it may lose the picture for a moment.
+- **New app icon**, with a simpler drawing at small sizes so it stays readable.
+- **Installer:** the feature names are now in English like the rest of the setup, and *Settings → Apps* shows the author as publisher.
 - **Lighter preview.** The picture is now converted directly at the size shown in the window (smoother scaling, less CPU with high-resolution cameras), and nothing is drawn while the app is minimized.
 - **FFmpeg updated to 9.1** (from 8.1.2). Brings the upstream fixes released since: RTSP no longer forwards credentials on a redirect to another host and limits the number of redirects; more robust H.264/HEVC decoding with packet loss and while catching up to live; GPU (d3d11va) surfaces are released earlier; HEVC software-decode deblocking artifacts fixed; plus a number of security fixes in the decoders and in the scaler.
+
+### Fixed
+- **Blocked or lost stops.** Closing or restarting the virtual camera could wait forever for an event, and quick start/stop sequences could overlap; starts, stops and frame delivery are now serialized.
+- **Invalid frames.** If a conversion or copy failed, a frame with leftover contents could be delivered. Failed frames are now discarded, and a GPU error falls back to the software path.
+- **Mixed frames after a restart.** Restarting the camera while a frame was being written can no longer publish a frame from the previous session.
+- **Statistics.** Dropped frames, decoded frames and drift are now counted correctly; drift is shown as unavailable when it can't be measured.
 
 ## [1.4.0] - 2026-10-06
 
