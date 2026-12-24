@@ -74,6 +74,9 @@
     <ClCompile Include="FfmpegExports.cpp">
       <Filter>File di origine</Filter>
     </ClCompile>
+    <ClCompile Include="HelloKey.cpp">
+      <Filter>File di origine</Filter>
+    </ClCompile>
     <ClCompile Include="PreviewExports.cpp">
       <Filter>File di origine</Filter>
     </ClCompile>

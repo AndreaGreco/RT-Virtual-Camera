@@ -107,7 +107,7 @@ space and is an accepted trade-off.
 ### Virtual camera lifecycle (detailed)
 
 1. App calls `MFCreateVirtualCamera()` — registers the camera in the system, DLL not yet loaded.
-2. App calls `IMFVirtualCamera::SetString(MF_VCAM_RTSP_URL, url)` and `SetUINT32(...)` for width/height/fps — stored in the MF attributes bag.
+2. App calls `IMFVirtualCamera::SetString(MF_VCAM_RTSP_URL, L"configured")` (a non-empty marker, **never the real URL**: it may contain credentials and the attributes leave the app) and `SetUINT32(...)` for width/height/fps — stored in the MF attributes bag.
 3. App calls `IMFVirtualCamera::Start()` — Frame Server loads the DLL, calls `Activator::ActivateObject()` → `SetupCameraSettings()` (which **creates** the frame mapping) → `Initialize()`.
 4. App calls `VCam_StartFfmpegProducer(url,w,h,…)` — the user-space `FfmpegRtspSource` opens the RTSP URL, decodes, and starts writing NV12 into the frame mapping via `FrameChannelWriter` (retrying `OpenFileMappingW` until the mapping exists).
 5. When a consumer (Zoom) opens the camera, `MediaStream::RequestSample()` is called ~30x/sec; it reads the latest frame from `FrameChannelReader` and copies it into the allocated sample (or a synthetic frame if the producer heartbeat is stale).
@@ -154,9 +154,10 @@ because the camera has CurrentUser access: only the uninstalling user's camera i
 | `Nv12PanelRenderer` | `Nv12PanelRenderer.cpp/.h` | **Native**. Draws NV12 frames into a window on its own render thread: `Submit` (producer thread, memcpy into a latest-wins staging slot) → `sws_scale` NV12→BGRA straight at the letterboxed size drawn in the panel → double-buffered GDI blit. `WantsFrame()` lets the producer skip the copy: false while the panel is hidden or the top-level window minimized, or within `1/SetMaxFps` of the last accepted frame. Used by the preview (no fps cap) and by the producer's **live view** (`FfmpegExports.cpp`, `kLiveViewMaxFps` = 15: taps the slot in `FrameTarget.release` before `CommitWrite`; `VCam_SetLiveViewWindow(hwnd)` on/off, also stopped by `VCam_StopFfmpegProducer`). |
 | `PreviewExports.cpp` | — | C exports the C# preview wrapper P/Invokes (`CreateVideoPlayer`/`SetVideoPath`/`PlayVideo`/`GetVideoStreamInfo`/…), implemented on `FfmpegPreviewPlayer`. The original set kept the old Media Foundation names/signatures; `GetConnectionInfo` (container/transport/codec/bitrate for the UI "Connessione" table) was added later. |
 | `FrameChannelWriter` | `FrameChannelWriter.cpp/.h` | **Native**. Opens the frame mapping (created by the Frame Server) for writing, publishes NV12 into the ring slot under the header seqlock. Two-phase API (`BeginWrite` → fill the returned planes → `CommitWrite`/`AbortWrite`) so the producer decodes straight into the slot; `WriteFrame` is the copy-from-a-buffer variant built on it. |
+| `HelloKey.cpp` | — | **Native**, C++20 (C++/WinRT). `VCam_HelloSign`/`VCam_HelloDeleteKey`: Windows Hello `KeyCredentialManager` signature used by `HelloLock.cs`. Blocks on the prompt: call from a worker thread. `HelloStatus` must match the C# enum. |
 | `StatsReader` | `StatsReader.cpp/.h` | Singleton (`Instance()`). Opens the stats shared memory (read-only) and exports `VCam_GetFrameServerStats()` for P/Invoke. |
 
-**`/clr` note:** RTCamNative is compiled `/clr` (mixed-mode) on x64, and the libav C headers don't mix with C++/CLI. So `FfmpegRtspSource.cpp`, `FfmpegPreviewPlayer.cpp`, `Nv12PanelRenderer.cpp`, `FfmpegExports.cpp`, `PreviewExports.cpp`, and `FrameChannelWriter.cpp` are compiled **native** (`CompileAsManaged=false`, no PCH). Their C exports are the boundary the managed wrappers call.
+**`/clr` note:** RTCamNative is compiled `/clr` (mixed-mode) on x64, and the libav C headers don't mix with C++/CLI. So `FfmpegRtspSource.cpp`, `FfmpegPreviewPlayer.cpp`, `Nv12PanelRenderer.cpp`, `FfmpegExports.cpp`, `PreviewExports.cpp`, and `FrameChannelWriter.cpp` (plus `HelloKey.cpp`, for C++/WinRT) are compiled **native** (`CompileAsManaged=false`, no PCH). Their C exports are the boundary the managed wrappers call.
 
 ### `RTVirtualCamera/` (C# WinForms, namespace `RTVirtualCamera`)
 
@@ -165,7 +166,13 @@ because the camera has CurrentUser access: only the uninstalling user's camera i
 | `VirtualCameraWrapper` | `VirtualCameraWrapper.cs` | P/Invoke façade over `RTCamNative.dll`. Declares the C# mirror of `VCamConfig` and of `VCamFrameServerStats` as `FrameServerStats`. `SetConfig → Register → Start`, then `StartFfmpegProducer`. `TryGetFrameServerRates()` polls `VCam_GetFrameServerStats`. |
 | `VideoPlayerWrapper` | `VideoPlayerWrapper.cs` | P/Invoke façade for the FFmpeg preview player. Mirrors `StreamInfo` and `PreviewStats`. |
 | `MainForm` | `MainForm.cs` | Main UI. Probes source, builds `VCamConfig`, `SetConfig → Register → Start → StartFfmpegProducer`. `StatsTimer_Tick` shows preview stats normally, or Frame-Server stats once the virtual camera is running. While the camera runs, the video panel shows the producer's live view (`ShowVCamPanel`; the "camera started" banner only if no producer). |
-| `Settings` | `Settings.cs` | Persists `RtspURL`, `AutoStart`, engine options, `PersistentCamera` (+ bookkeeping `PersistentCameraRegistered`/`PersistentCameraConfig`) and `OfflineImageName`. |
+| `Settings` | `Settings.cs` | Persists `RtspURL`, `RecentUrls` (both DPAPI-encrypted on disk, `ProtectedUrl.cs`; plaintext from older versions is migrated on load), `AutoStart`, engine options, `PersistentCamera` (+ bookkeeping `PersistentCameraRegistered`/`PersistentCameraConfig`) and `OfflineImageName`. |
+
+**Saved source URLs.** Always DPAPI-encrypted (`ProtectedUrl.cs`). Opt-in `Settings.WindowsHello` adds AES-GCM
+under a key derived (HKDF) from a Windows Hello signature of `HelloChallenge` (`HelloLock.cs`), DPAPI still outside:
+the URLs are then only in `HelloUrls`, and `RtspURL`/`RecentUrls` are empty until `UnlockUrlsAsync()` (prompted in
+`MainForm_Shown`, before autostart). While `UrlsLocked`, `Save()` must keep `HelloUrls` untouched (`--remove-camera`
+saves without ever unlocking).
 
 ### `Shared/VCamConfig.h`
 

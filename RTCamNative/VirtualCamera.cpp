@@ -100,7 +100,10 @@ HRESULT VirtualCamera::RegisterVirtualCamera()
 		}
 	};
 
-	setAttr(_vcam->SetString(MF_VCAM_RTSP_URL, _config.rtspUrl), "SetString(RTSP_URL)");
+	// Never the real URL: it may contain the camera's credentials, and these attributes
+	// leave the app (Frame Server, media source attributes). The DLL only needs a
+	// non-empty value, as the "source configured" marker; the app opens the stream itself.
+	setAttr(_vcam->SetString(MF_VCAM_RTSP_URL, L"configured"), "SetString(RTSP_URL)");
 	setAttr(_vcam->SetUINT32(MF_VCAM_WIDTH,    _config.width),   "SetUINT32(WIDTH)");
 	setAttr(_vcam->SetUINT32(MF_VCAM_HEIGHT,   _config.height),  "SetUINT32(HEIGHT)");
 	setAttr(_vcam->SetUINT32(MF_VCAM_FPS_NUM,  _config.fpsNum),  "SetUINT32(FPS_NUM)");

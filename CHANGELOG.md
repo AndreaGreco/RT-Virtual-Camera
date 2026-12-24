@@ -12,9 +12,12 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 - **Confirmation before closing the app.** Closing the main window now asks first; Windows shutdown/logoff is not held up by the prompt.
 - **See what the virtual camera is sending.** While the virtual camera runs, the video panel now shows the live picture instead of the "Virtual Camera started" banner. It reuses the frames already decoded for the camera (no second connection to the IP camera), refreshes up to 15 times per second, and does no work at all while the app is minimized.
+- **Windows Hello for the saved camera addresses** (*Settings → Security*, off by default). Reading the saved addresses then also needs your PIN, fingerprint or face, once each time the app starts (automatic start included). They stay encrypted for your Windows account either way. If Windows Hello is reset, the addresses have to be typed again.
 - **Verifiable installer.** Each release now carries a signed GitHub build attestation proving the MSI was built by GitHub Actions from this repository. Check it with `gh attestation verify RT-VirtualCam-Setup.msi --repo AndreaGreco/RTSP-Realtime-Webcam`.
 
 ### Changed
+- **Camera addresses are now encrypted on disk.** The last-used address and the address history, which may contain the camera's user name and password, are stored in `settings.json` encrypted with Windows data protection (DPAPI) for the current Windows user. Existing settings are converted automatically at the first start. If you go back to an older version, you have to type the address again.
+- **The camera address no longer leaves the app.** It used to be passed to Windows as a property of the virtual camera, although it wasn't needed there; now only the app knows it.
 - **Lighter preview.** The picture is now converted directly at the size shown in the window (smoother scaling, less CPU with high-resolution cameras), and nothing is drawn while the app is minimized.
 - **FFmpeg updated to 9.1** (from 8.1.2). Brings the upstream fixes released since: RTSP no longer forwards credentials on a redirect to another host and limits the number of redirects; more robust H.264/HEVC decoding with packet loss and while catching up to live; GPU (d3d11va) surfaces are released earlier; HEVC software-decode deblocking artifacts fixed; plus a number of security fixes in the decoders and in the scaler.
 

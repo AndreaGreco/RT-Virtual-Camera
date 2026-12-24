@@ -116,7 +116,8 @@ Open **Settings** from the app to:
 - choose the **RTSP transport** (Auto with TCP fallback / UDP only / TCP only) and fine-tune the FFmpeg engine (hardware decode on/off, socket timeout, RTP reorder-buffer depth, latency cap);
 - toggle a diagnostic **frame-counter overlay** burned into the video (off by default);
 - **keep the camera registered when the app closes** (off by default): Zoom/Teams keep *"RTSP Virtual Camera"* in their list and show the offline image until you start it again — handy if you don't want to re-select the camera in every meeting;
-- choose an **image when offline**, shown instead of the default frame whenever there is no live video (app closed, camera unreachable); it can be changed while the camera is in use.
+- choose an **image when offline**, shown instead of the default frame whenever there is no live video (app closed, camera unreachable); it can be changed while the camera is in use;
+- **ask for Windows Hello** (PIN, fingerprint or face) to read the saved camera addresses (off by default). The addresses are always encrypted; with this option, reading them also needs your confirmation each time the app starts, automatic start included, so another program can't quietly take them from the file. If you reset Windows Hello, you have to type them again.
 
 ### The diagnostics panels (at the top)
 
@@ -146,7 +147,7 @@ Quick tell: if **RX** sits well below the source's real framerate, the network o
 
 **`E_ACCESSDENIED` / "Access Denied" when starting.** This does not happen with the MSI install — it only affects hand-built/relocated DLLs. See [DEVELOPMENT.md](DEVELOPMENT.md).
 
-**Logs and settings.** Under `%LOCALAPPDATA%\RTVirtualCamera\` (`debug.log`, `settings.json`).
+**Logs and settings.** Under `%LOCALAPPDATA%\RTVirtualCamera\` (`debug.log`, `settings.json`). Camera addresses, which may contain a user name and password, are encrypted in `settings.json` for your Windows account.
 
 ---
 

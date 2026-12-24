@@ -5,6 +5,8 @@ using System.Globalization;
 using System.IO;
 using System.Resources;
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 
 namespace RTVirtualCamera
 {
@@ -28,12 +30,15 @@ namespace RTVirtualCamera
 
         public string Language { get; set; } = string.Empty;
         public bool AutoStart { get; set; } = false;
+        // Encrypted on disk (it may contain credentials), like RecentUrls: see ProtectedUrl.cs.
+        [JsonConverter(typeof(ProtectedUriConverter))]
         public Uri RtspURL { get; set; }
 
         // Address-bar history: URLs (or local paths) that connected successfully, most
         // recent first. Fed to the source ComboBox for browse + type-ahead, like a
         // browser's URL bar. Capped at MaxRecentUrls; RtspURL stays the single "last used".
         public const int MaxRecentUrls = 15;
+        [JsonConverter(typeof(ProtectedUrlListConverter))]
         public List<string> RecentUrls { get; set; } = new List<string>();
 
         // Moves `url` to the front of the history (dedup, case-insensitive) and trims the
@@ -48,6 +53,87 @@ namespace RTVirtualCamera
             RecentUrls.Insert(0, url);
             if (RecentUrls.Count > MaxRecentUrls)
                 RecentUrls.RemoveRange(MaxRecentUrls, RecentUrls.Count - MaxRecentUrls);
+        }
+
+        // Also lock the saved URLs behind Windows Hello (HelloLock.cs). While on, the URLs live
+        // only in HelloUrls on disk, and RtspURL/RecentUrls stay empty until UnlockUrlsAsync.
+        // HelloChallenge is not secret. Change these through EnableHelloAsync/DisableHelloAsync.
+        public bool WindowsHello { get; set; } = false;
+        public string HelloChallenge { get; set; } = string.Empty;
+        public string HelloUrls { get; set; } = string.Empty;
+
+        [JsonIgnore]
+        public bool UrlsLocked => WindowsHello && !HelloLock.IsUnlocked;
+
+        public async Task<HelloStatus> EnableHelloAsync()
+        {
+            byte[] challenge = HelloLock.NewChallenge();
+            HelloStatus status = await HelloLock.UnlockAsync(challenge, createKey: true);
+            if (status != HelloStatus.Ok)
+                return status;
+
+            // Checked before dropping the DPAPI-only copy from the file.
+            string urls = EncryptUrls();
+            if (urls == null || HelloLock.Decrypt(urls) == null)
+            {
+                await HelloLock.DeleteKeyAsync();
+                return HelloStatus.Failed;
+            }
+
+            HelloChallenge = Convert.ToBase64String(challenge);
+            HelloUrls = urls;
+            WindowsHello = true;
+            Save();
+            return HelloStatus.Ok;
+        }
+
+        // Prompts for Windows Hello and loads the saved URLs. KeyLost = they can't be
+        // recovered any more; DisableHelloAsync starts afresh.
+        public async Task<HelloStatus> UnlockUrlsAsync()
+        {
+            if (!UrlsLocked)
+                return HelloStatus.Ok;
+
+            byte[] challenge;
+            try { challenge = Convert.FromBase64String(HelloChallenge ?? string.Empty); }
+            catch (FormatException) { return HelloStatus.KeyLost; }
+            if (challenge.Length == 0)
+                return HelloStatus.KeyLost;
+
+            HelloStatus status = await HelloLock.UnlockAsync(challenge, createKey: false);
+            if (status != HelloStatus.Ok)
+                return status;
+
+            HelloLock.Urls urls = HelloLock.Decrypt(HelloUrls);
+            if (urls == null)
+            {
+                HelloLock.Forget();
+                return HelloStatus.KeyLost;
+            }
+
+            // URLs used while still locked stay first.
+            List<string> usedWhileLocked = RecentUrls;
+            RecentUrls = urls.Recent ?? new List<string>();
+            for (int i = usedWhileLocked.Count - 1; i >= 0; i--)
+                AddRecentUrl(usedWhileLocked[i]);
+            if (RtspURL == null && Uri.TryCreate(urls.Last, UriKind.RelativeOrAbsolute, out Uri last))
+                RtspURL = last;
+            return HelloStatus.Ok;
+        }
+
+        // Back to DPAPI only. If the URLs are still locked, the saved ones are lost.
+        public async Task DisableHelloAsync()
+        {
+            WindowsHello = false;
+            HelloChallenge = string.Empty;
+            HelloUrls = string.Empty;
+            Save();
+            await HelloLock.DeleteKeyAsync();
+        }
+
+        private string EncryptUrls()
+        {
+            return HelloLock.Encrypt(new HelloLock.Urls { Last = RtspURL?.OriginalString, Recent = RecentUrls });
         }
 
         // Diagnostic: burn a frame counter into every delivered frame (real + synthetic)
@@ -113,6 +199,7 @@ namespace RTVirtualCamera
                     return;
                 }
 
+                ProtectedUrl.FoundPlaintext = false;
                 string json = File.ReadAllText(FileName);
                 Settings loaded = JsonSerializer.Deserialize<Settings>(json);
                 Current = loaded ?? new Settings();
@@ -120,6 +207,14 @@ namespace RTVirtualCamera
             catch
             {
                 Current = new Settings();
+                return;
+            }
+
+            // Written by an older version with the URLs in clear: encrypt them now.
+            if (ProtectedUrl.FoundPlaintext)
+            {
+                try { Current.Save(); }
+                catch { /* not writable right now: retried on the next load or save */ }
             }
         }
 
@@ -127,7 +222,19 @@ namespace RTVirtualCamera
         {
             var options = new JsonSerializerOptions();
             options.WriteIndented = true;
-            File.WriteAllText(FileName, JsonSerializer.Serialize(this, options));
+
+            Settings file = this;
+            if (WindowsHello)
+            {
+                // Still locked: keep the saved URLs exactly as they are.
+                if (HelloLock.IsUnlocked)
+                    HelloUrls = EncryptUrls() ?? HelloUrls;
+
+                file = (Settings)MemberwiseClone();
+                file.RtspURL = null;
+                file.RecentUrls = new List<string>();
+            }
+            File.WriteAllText(FileName, JsonSerializer.Serialize(file, options));
         }
 
         public string GetEffectiveLanguage()

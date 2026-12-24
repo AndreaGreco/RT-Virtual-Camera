@@ -164,6 +164,9 @@ namespace RTVirtualCamera
             offlineImageLabel.Text = AppStrings.Get("Settings_OfflineImage");
             offlineImageBrowseButton.Text = AppStrings.Get("Settings_OfflineImage_Choose");
             offlineImageRemoveButton.Text = AppStrings.Get("Settings_OfflineImage_Remove");
+            securitySectionLabel.Text = AppStrings.Get("Settings_SecuritySection");
+            WindowsHelloCheckBox.Text = AppStrings.Get("Settings_WindowsHello");
+            windowsHelloInfoLabel.Text = AppStrings.Get("Settings_WindowsHello_Info");
             closeButton.Text = AppStrings.Get("Button_Close");
 
             languageComboBox.Items.Clear();
@@ -214,6 +217,7 @@ namespace RTVirtualCamera
             OverlayCheckBox.Checked = Settings.Current.FrameCounterOverlay;
             HardwareDecodeCheckBox.Checked = Settings.Current.HardwareDecode;
             PersistentCameraCheckBox.Checked = Settings.Current.PersistentCamera;
+            WindowsHelloCheckBox.Checked = Settings.Current.WindowsHello;
             RefreshOfflineImagePreview();
 
             // Load the persisted values (clamped to each control's range). The ValueChanged
@@ -292,6 +296,68 @@ namespace RTVirtualCamera
             // camera left registered by an earlier run (MainForm, once the camera is idle).
             Settings.Current.PersistentCamera = PersistentCameraCheckBox.Checked;
             Settings.Current.Save();
+        }
+
+        // AutoCheck is off: the box changes only once Windows Hello has confirmed.
+        private async void WindowsHelloCheckBox_Click(object sender, EventArgs e)
+        {
+            WindowsHelloCheckBox.Enabled = false;
+            closeButton.Enabled = false;
+            ControlBox = false;
+            try
+            {
+                HelloStatus status;
+                if (!Settings.Current.WindowsHello)
+                {
+                    status = await Settings.Current.EnableHelloAsync();
+                }
+                else
+                {
+                    // Still locked (prompt dismissed at startup): unlock first, or the
+                    // saved addresses would be lost.
+                    status = await Settings.Current.UnlockUrlsAsync();
+                    if (status == HelloStatus.Ok || status == HelloStatus.KeyLost)
+                    {
+                        await Settings.Current.DisableHelloAsync();
+                    }
+                    else if (status != HelloStatus.Canceled)
+                    {
+                        // Windows Hello itself doesn't work any more: the only way to turn
+                        // the option off is to give up the saved addresses.
+                        if (MessageBox.Show(this, AppStrings.Get("Hello_Discard"), AppStrings.Get("Settings_SecuritySection"),
+                                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                        {
+                            await Settings.Current.DisableHelloAsync();
+                        }
+                        return;
+                    }
+                }
+
+                if (status != HelloStatus.Ok && status != HelloStatus.Canceled)
+                {
+                    string key = status == HelloStatus.KeyLost ? "Hello_KeyLost"
+                        : status == HelloStatus.Unavailable ? "Hello_Unavailable"
+                        : "Hello_Failed";
+                    ShowHelloWarning(AppStrings.Get(key));
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowHelloWarning(AppStrings.Get("Hello_Failed") + Environment.NewLine + Environment.NewLine + ex.Message);
+            }
+            finally
+            {
+                WindowsHelloCheckBox.Checked = Settings.Current.WindowsHello;
+                WindowsHelloCheckBox.Enabled = true;
+                closeButton.Enabled = true;
+                ControlBox = true;
+            }
+        }
+
+        private void ShowHelloWarning(string message)
+        {
+            MessageBox.Show(this, message, AppStrings.Get("Settings_SecuritySection"),
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void OfflineImageBrowseButton_Click(object sender, EventArgs e)

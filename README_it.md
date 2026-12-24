@@ -116,7 +116,8 @@ Apri **Impostazioni** dall'app per:
 - scegliere il **trasporto RTSP** (Auto con fallback TCP / solo UDP / solo TCP) e regolare finemente il motore FFmpeg (decodifica hardware on/off, timeout socket, profondità del buffer di riordino RTP, cap di latenza);
 - attivare un **overlay diagnostico con contatore di frame** impresso sul video (disattivo di default);
 - **mantenere la videocamera registrata alla chiusura dell'app** (disattivo di default): Zoom/Teams tengono *"RTSP Virtual Camera"* nell'elenco e mostrano l'immagine offline finché non la riavvii — comodo per non doverla riselezionare a ogni riunione;
-- scegliere un'**immagine quando offline**, mostrata al posto del frame predefinito quando non c'è video live (app chiusa, telecamera irraggiungibile); si può cambiare anche con la videocamera in uso.
+- scegliere un'**immagine quando offline**, mostrata al posto del frame predefinito quando non c'è video live (app chiusa, telecamera irraggiungibile); si può cambiare anche con la videocamera in uso;
+- **chiedere Windows Hello** (PIN, impronta o volto) per leggere gli indirizzi delle telecamere salvati (disattivo di default). Gli indirizzi sono sempre cifrati; con questa opzione serve anche la tua conferma a ogni avvio dell'app, avvio automatico compreso, così un altro programma non può leggerli dal file di nascosto. Se reimposti Windows Hello dovrai riscriverli.
 
 ### I pannelli di diagnostica (in alto)
 
@@ -146,7 +147,7 @@ Indicazione rapida: se **RX** è molto sotto il framerate reale della sorgente, 
 
 **`E_ACCESSDENIED` / "Access Denied" all'avvio.** Con l'installazione via MSI non succede — riguarda solo le DLL compilate/spostate a mano. Vedi [DEVELOPMENT.md](DEVELOPMENT.md).
 
-**Log e impostazioni.** In `%LOCALAPPDATA%\RTVirtualCamera\` (`debug.log`, `settings.json`).
+**Log e impostazioni.** In `%LOCALAPPDATA%\RTVirtualCamera\` (`debug.log`, `settings.json`). Gli indirizzi delle telecamere, che possono contenere utente e password, sono cifrati in `settings.json` per il tuo account Windows.
 
 ---
 

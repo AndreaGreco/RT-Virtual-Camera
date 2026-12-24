@@ -53,6 +53,9 @@ namespace RTVirtualCamera
             offlineImagePreview = new System.Windows.Forms.PictureBox();
             offlineImageBrowseButton = new System.Windows.Forms.Button();
             offlineImageRemoveButton = new System.Windows.Forms.Button();
+            securitySectionLabel = new System.Windows.Forms.Label();
+            WindowsHelloCheckBox = new System.Windows.Forms.CheckBox();
+            windowsHelloInfoLabel = new System.Windows.Forms.Label();
             closeButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)socketTimeoutNumeric).BeginInit();
             ((System.ComponentModel.ISupportInitialize)reorderNumeric).BeginInit();
@@ -256,7 +259,7 @@ namespace RTVirtualCamera
             //
             vcamSectionLabel.AutoSize = true;
             vcamSectionLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            vcamSectionLabel.Location = new System.Drawing.Point(20, 446);
+            vcamSectionLabel.Location = new System.Drawing.Point(360, 16);
             vcamSectionLabel.Name = "vcamSectionLabel";
             vcamSectionLabel.Size = new System.Drawing.Size(90, 15);
             vcamSectionLabel.TabIndex = 19;
@@ -265,7 +268,7 @@ namespace RTVirtualCamera
             // PersistentCameraCheckBox
             //
             PersistentCameraCheckBox.CheckAlign = System.Drawing.ContentAlignment.TopLeft;
-            PersistentCameraCheckBox.Location = new System.Drawing.Point(20, 468);
+            PersistentCameraCheckBox.Location = new System.Drawing.Point(360, 38);
             PersistentCameraCheckBox.Name = "PersistentCameraCheckBox";
             PersistentCameraCheckBox.Size = new System.Drawing.Size(300, 50);
             PersistentCameraCheckBox.TabIndex = 20;
@@ -277,7 +280,7 @@ namespace RTVirtualCamera
             // offlineImageLabel
             //
             offlineImageLabel.AutoSize = true;
-            offlineImageLabel.Location = new System.Drawing.Point(20, 524);
+            offlineImageLabel.Location = new System.Drawing.Point(360, 94);
             offlineImageLabel.Name = "offlineImageLabel";
             offlineImageLabel.Size = new System.Drawing.Size(120, 15);
             offlineImageLabel.TabIndex = 21;
@@ -287,7 +290,7 @@ namespace RTVirtualCamera
             //
             offlineImagePreview.BackColor = System.Drawing.Color.FromArgb(20, 20, 20);
             offlineImagePreview.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            offlineImagePreview.Location = new System.Drawing.Point(20, 544);
+            offlineImagePreview.Location = new System.Drawing.Point(360, 114);
             offlineImagePreview.Name = "offlineImagePreview";
             offlineImagePreview.Size = new System.Drawing.Size(160, 90);
             offlineImagePreview.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -296,7 +299,7 @@ namespace RTVirtualCamera
             //
             // offlineImageBrowseButton
             //
-            offlineImageBrowseButton.Location = new System.Drawing.Point(192, 544);
+            offlineImageBrowseButton.Location = new System.Drawing.Point(532, 114);
             offlineImageBrowseButton.Name = "offlineImageBrowseButton";
             offlineImageBrowseButton.Size = new System.Drawing.Size(128, 26);
             offlineImageBrowseButton.TabIndex = 23;
@@ -306,7 +309,7 @@ namespace RTVirtualCamera
             //
             // offlineImageRemoveButton
             //
-            offlineImageRemoveButton.Location = new System.Drawing.Point(192, 576);
+            offlineImageRemoveButton.Location = new System.Drawing.Point(532, 146);
             offlineImageRemoveButton.Name = "offlineImageRemoveButton";
             offlineImageRemoveButton.Size = new System.Drawing.Size(128, 26);
             offlineImageRemoveButton.TabIndex = 24;
@@ -314,14 +317,46 @@ namespace RTVirtualCamera
             offlineImageRemoveButton.UseVisualStyleBackColor = true;
             offlineImageRemoveButton.Click += OfflineImageRemoveButton_Click;
             //
+            // securitySectionLabel
+            //
+            securitySectionLabel.AutoSize = true;
+            securitySectionLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            securitySectionLabel.Location = new System.Drawing.Point(360, 224);
+            securitySectionLabel.Name = "securitySectionLabel";
+            securitySectionLabel.Size = new System.Drawing.Size(60, 15);
+            securitySectionLabel.TabIndex = 25;
+            securitySectionLabel.Text = "Security";
+            //
+            // WindowsHelloCheckBox
+            //
+            WindowsHelloCheckBox.AutoCheck = false;
+            WindowsHelloCheckBox.CheckAlign = System.Drawing.ContentAlignment.TopLeft;
+            WindowsHelloCheckBox.Location = new System.Drawing.Point(360, 246);
+            WindowsHelloCheckBox.Name = "WindowsHelloCheckBox";
+            WindowsHelloCheckBox.Size = new System.Drawing.Size(300, 36);
+            WindowsHelloCheckBox.TabIndex = 26;
+            WindowsHelloCheckBox.Text = "Protect the camera addresses with Windows Hello";
+            WindowsHelloCheckBox.TextAlign = System.Drawing.ContentAlignment.TopLeft;
+            WindowsHelloCheckBox.UseVisualStyleBackColor = true;
+            WindowsHelloCheckBox.Click += WindowsHelloCheckBox_Click;
+            //
+            // windowsHelloInfoLabel
+            //
+            windowsHelloInfoLabel.ForeColor = System.Drawing.SystemColors.GrayText;
+            windowsHelloInfoLabel.Location = new System.Drawing.Point(360, 284);
+            windowsHelloInfoLabel.Name = "windowsHelloInfoLabel";
+            windowsHelloInfoLabel.Size = new System.Drawing.Size(300, 200);
+            windowsHelloInfoLabel.TabIndex = 27;
+            windowsHelloInfoLabel.Text = "Explanation";
+            //
             // closeButton
             //
             closeButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             closeButton.DialogResult = System.Windows.Forms.DialogResult.OK;
-            closeButton.Location = new System.Drawing.Point(244, 636);
+            closeButton.Location = new System.Drawing.Point(584, 490);
             closeButton.Name = "closeButton";
             closeButton.Size = new System.Drawing.Size(76, 26);
-            closeButton.TabIndex = 26;
+            closeButton.TabIndex = 28;
             closeButton.Text = "Close";
             closeButton.UseVisualStyleBackColor = true;
             //
@@ -331,8 +366,11 @@ namespace RTVirtualCamera
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             CancelButton = closeButton;
-            ClientSize = new System.Drawing.Size(340, 682);
+            ClientSize = new System.Drawing.Size(680, 532);
             Controls.Add(closeButton);
+            Controls.Add(windowsHelloInfoLabel);
+            Controls.Add(WindowsHelloCheckBox);
+            Controls.Add(securitySectionLabel);
             Controls.Add(offlineImageRemoveButton);
             Controls.Add(offlineImageBrowseButton);
             Controls.Add(offlineImagePreview);
@@ -404,6 +442,9 @@ namespace RTVirtualCamera
         private System.Windows.Forms.PictureBox offlineImagePreview;
         private System.Windows.Forms.Button offlineImageBrowseButton;
         private System.Windows.Forms.Button offlineImageRemoveButton;
+        private System.Windows.Forms.Label securitySectionLabel;
+        private System.Windows.Forms.CheckBox WindowsHelloCheckBox;
+        private System.Windows.Forms.Label windowsHelloInfoLabel;
         private System.Windows.Forms.Button closeButton;
     }
 }

@@ -575,4 +575,32 @@ Source code and license: see the project repository.</value>
   <data name="FormClose" xml:space="preserve">
     <value>Do you want to close?</value>
   </data>
+  <data name="Settings_SecuritySection" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Settings_WindowsHello" xml:space="preserve">
+    <value>Ask for Windows Hello (PIN, fingerprint or face) to read the saved camera addresses</value>
+  </data>
+  <data name="Settings_WindowsHello_Info" xml:space="preserve">
+    <value>Camera addresses, which may contain a password, are always saved encrypted for your Windows account. With this option, reading them also needs your confirmation, so another program can't quietly take them from the file.
+
+You confirm each time the app starts, automatic start included. While the app is open the addresses are in memory. If you reset Windows Hello, you have to type them again.</value>
+  </data>
+  <data name="Hello_Unavailable" xml:space="preserve">
+    <value>Windows Hello is not available. Set up a PIN in Windows Settings → Accounts → Sign-in options, then try again.</value>
+  </data>
+  <data name="Hello_Failed" xml:space="preserve">
+    <value>Windows Hello could not complete the operation. Nothing was changed.</value>
+  </data>
+  <data name="Hello_Locked" xml:space="preserve">
+    <value>The saved camera addresses are still locked. You can type an address by hand, or restart the app to try again.</value>
+  </data>
+  <data name="Hello_KeyLost" xml:space="preserve">
+    <value>The Windows Hello key that protected the saved camera addresses no longer works, so they cannot be recovered. The option has been turned off: type the address again, then turn it back on if you want.</value>
+  </data>
+  <data name="Hello_Discard" xml:space="preserve">
+    <value>Windows Hello is not working, so the saved camera addresses can't be read.
+
+Turn the option off anyway? The saved addresses will be deleted and you will have to type them again.</value>
+  </data>
 </root>

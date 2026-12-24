@@ -1301,8 +1301,12 @@ namespace RTVirtualCamera
 
         // File → Clear address history: empties the persisted URL list and the dropdown,
         // keeping whatever is currently typed. RtspURL (autostart target) is left untouched.
-        private void clearHistoryToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void clearHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            // Locked by Windows Hello: the saved list can only be rewritten once unlocked.
+            if (Settings.Current.UrlsLocked && !await UnlockUrlsAsync())
+                return;
+
             Settings.Current.RecentUrls.Clear();
             Settings.Current.Save();
             PopulateUrlHistory(pathTextBox.Text);
@@ -1322,6 +1326,30 @@ namespace RTVirtualCamera
             // background thread, so an unreachable source never blocks the UI thread.
         }
 
+        // Asks for Windows Hello to read the saved addresses. When it doesn't succeed the user
+        // is told and can still type an address by hand.
+        private async Task<bool> UnlockUrlsAsync()
+        {
+            HelloStatus status;
+            BeginBusy();
+            try { status = await Settings.Current.UnlockUrlsAsync(); }
+            finally { EndBusy(); }
+
+            if (IsDisposed || status == HelloStatus.Ok)
+                return status == HelloStatus.Ok;
+
+            if (status == HelloStatus.KeyLost)
+            {
+                await Settings.Current.DisableHelloAsync();
+                ShowFriendlyError(AppStrings.Get("Settings_SecuritySection"), AppStrings.Get("Hello_KeyLost"));
+            }
+            else
+            {
+                ShowFriendlyError(AppStrings.Get("Settings_SecuritySection"), AppStrings.Get("Hello_Locked"));
+            }
+            return false;
+        }
+
         // Runs after the window is first shown. With AutoStart configured, launch straight into
         // the virtual camera (probe → register → start → FFmpeg producer) so the user only has
         // to open the app and the whole pipeline comes up — the same path as clicking Start VCam.
@@ -1329,6 +1357,15 @@ namespace RTVirtualCamera
         // UI thread, so an unreachable source never blocks the UI thread.
         private async void MainForm_Shown(object sender, EventArgs e)
         {
+            if (Settings.Current.UrlsLocked)
+            {
+                await UnlockUrlsAsync();
+                if (IsDisposed)
+                    return;
+                if (Settings.Current.RtspURL != null)
+                    PopulateUrlHistory(Settings.Current.RtspURL.ToString());
+            }
+
             await RemoveStalePersistentCameraAsync();
 
             if (Settings.Current.RtspURL == null || !Settings.Current.AutoStart)
@@ -1376,6 +1413,7 @@ namespace RTVirtualCamera
             {
                 langForm.ShowDialog(this);
             }
+            PopulateUrlHistory(pathTextBox.Text); // may have been unlocked from the dialog
             await RemoveStalePersistentCameraAsync();
         }
 
@@ -1385,6 +1423,7 @@ namespace RTVirtualCamera
             {
                 settingsForm.ShowDialog(this);
             }
+            PopulateUrlHistory(pathTextBox.Text); // may have been unlocked from the dialog
             // Turning "keep the camera registered" off takes effect right away when idle.
             await RemoveStalePersistentCameraAsync();
         }

@@ -575,4 +575,32 @@ Quellcode und Lizenz: siehe Projekt-Repository.</value>
   <data name="FormClose" xml:space="preserve">
     <value>Möchten Sie die Anwendung wirklich schließen?</value>
   </data>
+  <data name="Settings_SecuritySection" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Settings_WindowsHello" xml:space="preserve">
+    <value>Windows Hello (PIN, Fingerabdruck oder Gesicht) zum Lesen der gespeicherten Adressen verlangen</value>
+  </data>
+  <data name="Settings_WindowsHello_Info" xml:space="preserve">
+    <value>Kameraadressen, die ein Passwort enthalten können, werden immer für Ihr Windows-Konto verschlüsselt gespeichert. Mit dieser Option ist zum Lesen auch Ihre Bestätigung nötig: Ein anderes Programm kann sie nicht heimlich aus der Datei holen.
+
+Sie bestätigen bei jedem Start der App, auch beim automatischen Start. Solange die App offen ist, sind die Adressen im Speicher. Wenn Sie Windows Hello zurücksetzen, müssen Sie sie neu eingeben.</value>
+  </data>
+  <data name="Hello_Unavailable" xml:space="preserve">
+    <value>Windows Hello ist nicht verfügbar. Richten Sie unter Windows-Einstellungen → Konten → Anmeldeoptionen eine PIN ein und versuchen Sie es erneut.</value>
+  </data>
+  <data name="Hello_Failed" xml:space="preserve">
+    <value>Windows Hello konnte den Vorgang nicht abschließen. Es wurde nichts geändert.</value>
+  </data>
+  <data name="Hello_Locked" xml:space="preserve">
+    <value>Die gespeicherten Adressen sind noch gesperrt. Sie können eine Adresse von Hand eingeben oder die App neu starten, um es erneut zu versuchen.</value>
+  </data>
+  <data name="Hello_KeyLost" xml:space="preserve">
+    <value>Der Windows-Hello-Schlüssel, der die gespeicherten Adressen schützte, funktioniert nicht mehr; sie können nicht wiederhergestellt werden. Die Option wurde deaktiviert: Geben Sie die Adresse neu ein und aktivieren Sie sie bei Bedarf wieder.</value>
+  </data>
+  <data name="Hello_Discard" xml:space="preserve">
+    <value>Windows Hello funktioniert nicht, daher können die gespeicherten Adressen nicht gelesen werden.
+
+Option trotzdem deaktivieren? Die gespeicherten Adressen werden gelöscht und müssen neu eingegeben werden.</value>
+  </data>
 </root>

@@ -584,4 +584,32 @@ Codice sorgente e licenza: vedi il repository del progetto.</value>
   <data name="FormClose" xml:space="preserve">
     <value>Confermi che vuoi chiudere?</value>
   </data>
+  <data name="Settings_SecuritySection" xml:space="preserve">
+    <value>Sicurezza</value>
+  </data>
+  <data name="Settings_WindowsHello" xml:space="preserve">
+    <value>Chiedi Windows Hello (PIN, impronta o volto) per leggere gli indirizzi salvati</value>
+  </data>
+  <data name="Settings_WindowsHello_Info" xml:space="preserve">
+    <value>Gli indirizzi delle telecamere, che possono contenere una password, sono sempre salvati cifrati per il tuo account Windows. Con questa opzione serve anche la tua conferma per leggerli: un altro programma non può prenderli dal file di nascosto.
+
+La conferma è chiesta a ogni avvio dell'app, anche con l'avvio automatico. Ad app aperta gli indirizzi sono in memoria. Se reimposti Windows Hello, dovrai riscriverli.</value>
+  </data>
+  <data name="Hello_Unavailable" xml:space="preserve">
+    <value>Windows Hello non è disponibile. Imposta un PIN in Impostazioni di Windows → Account → Opzioni di accesso, poi riprova.</value>
+  </data>
+  <data name="Hello_Failed" xml:space="preserve">
+    <value>Windows Hello non ha completato l'operazione. Non è stato cambiato nulla.</value>
+  </data>
+  <data name="Hello_Locked" xml:space="preserve">
+    <value>Gli indirizzi salvati sono ancora bloccati. Puoi scrivere un indirizzo a mano, oppure riavviare l'app per riprovare.</value>
+  </data>
+  <data name="Hello_KeyLost" xml:space="preserve">
+    <value>La chiave di Windows Hello che proteggeva gli indirizzi salvati non funziona più, quindi non si possono recuperare. L'opzione è stata disattivata: riscrivi l'indirizzo e, se vuoi, riattivala.</value>
+  </data>
+  <data name="Hello_Discard" xml:space="preserve">
+    <value>Windows Hello non funziona, quindi non si possono leggere gli indirizzi salvati.
+
+Disattivare comunque l'opzione? Gli indirizzi salvati saranno eliminati e dovrai riscriverli.</value>
+  </data>
 </root>

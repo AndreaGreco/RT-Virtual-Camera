@@ -575,4 +575,32 @@ Código fuente y licencia: ver el repositorio del proyecto.</value>
   <data name="FormClose" xml:space="preserve">
     <value>¿Seguro que quieres cerrar la aplicación?</value>
   </data>
+  <data name="Settings_SecuritySection" xml:space="preserve">
+    <value>Seguridad</value>
+  </data>
+  <data name="Settings_WindowsHello" xml:space="preserve">
+    <value>Pedir Windows Hello (PIN, huella o rostro) para leer las direcciones guardadas</value>
+  </data>
+  <data name="Settings_WindowsHello_Info" xml:space="preserve">
+    <value>Las direcciones de las cámaras, que pueden contener una contraseña, siempre se guardan cifradas para tu cuenta de Windows. Con esta opción, leerlas requiere también tu confirmación: otro programa no puede sacarlas del archivo a escondidas.
+
+Se pide en cada inicio de la aplicación, también con el inicio automático. Con la aplicación abierta, las direcciones están en memoria. Si restableces Windows Hello, tendrás que escribirlas de nuevo.</value>
+  </data>
+  <data name="Hello_Unavailable" xml:space="preserve">
+    <value>Windows Hello no está disponible. Configura un PIN en Configuración de Windows → Cuentas → Opciones de inicio de sesión y vuelve a intentarlo.</value>
+  </data>
+  <data name="Hello_Failed" xml:space="preserve">
+    <value>Windows Hello no pudo completar la operación. No se ha cambiado nada.</value>
+  </data>
+  <data name="Hello_Locked" xml:space="preserve">
+    <value>Las direcciones guardadas siguen bloqueadas. Puedes escribir una dirección a mano o reiniciar la aplicación para volver a intentarlo.</value>
+  </data>
+  <data name="Hello_KeyLost" xml:space="preserve">
+    <value>La clave de Windows Hello que protegía las direcciones guardadas ya no funciona, por lo que no se pueden recuperar. La opción se ha desactivado: escribe de nuevo la dirección y, si quieres, vuelve a activarla.</value>
+  </data>
+  <data name="Hello_Discard" xml:space="preserve">
+    <value>Windows Hello no funciona, por lo que no se pueden leer las direcciones guardadas.
+
+¿Desactivar la opción de todos modos? Las direcciones guardadas se eliminarán y tendrás que escribirlas de nuevo.</value>
+  </data>
 </root>
