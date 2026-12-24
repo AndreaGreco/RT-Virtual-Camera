@@ -67,7 +67,19 @@ A single self-contained file — it bundles the .NET 10 runtime, so there's noth
 
 The app installs to `C:\Program Files\RTVirtualCamera`. Settings and logs go to `%LOCALAPPDATA%\RTVirtualCamera` (the install folder isn't writable by a standard user).
 
-To uninstall: Windows *Apps & features*, or run the MSI again. Uninstalling also removes the virtual camera if you had it kept registered.
+### Verify the download (optional)
+
+Releases after 1.4.0 carry a signed [build attestation](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/attestations): proof that the MSI was built by GitHub Actions from this repository's source, and not modified since. Check it with the [GitHub CLI](https://cli.github.com/):
+
+```powershell
+gh attestation verify RT-VirtualCam-Setup.msi --repo AndreaGreco/RTSP-Realtime-Webcam
+```
+
+This is not a Windows (Authenticode) signature, so SmartScreen may still show a warning.
+
+### Uninstall
+
+Windows *Apps & features*, or run the MSI again. Uninstalling also removes the virtual camera if you had it kept registered.
 
 ---
 

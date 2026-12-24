@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write       # OIDC token for the short-lived Sigstore signing certificate
+  attestations: write   # store the build provenance attestation in this repository
 
 env:
   # RTCamNative pulls FFmpeg (LGPL) via vcpkg; cache built packages in the GitHub
@@ -56,6 +58,13 @@ jobs:
           [System.IO.File]::WriteAllText($sha, "$hash  $($msi.Name)`n")
           "path=$($msi.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "sha=$sha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      # Signed proof that this exact MSI was built by this workflow from this commit.
+      # Check with: gh attestation verify RT-VirtualCam-Setup.msi --repo <owner>/<repo>
+      - name: Attest build provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: ${{ steps.msi.outputs.path }}
 
       - name: Extract changelog section
         id: changelog

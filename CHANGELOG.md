@@ -12,6 +12,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 - **Confirmation before closing the app.** Closing the main window now asks first; Windows shutdown/logoff is not held up by the prompt.
 - **See what the virtual camera is sending.** While the virtual camera runs, the video panel now shows the live picture instead of the "Virtual Camera started" banner. It reuses the frames already decoded for the camera (no second connection to the IP camera), refreshes up to 15 times per second, and does no work at all while the app is minimized.
+- **Verifiable installer.** Each release now carries a signed GitHub build attestation proving the MSI was built by GitHub Actions from this repository. Check it with `gh attestation verify RT-VirtualCam-Setup.msi --repo AndreaGreco/RTSP-Realtime-Webcam`.
 
 ### Changed
 - **Lighter preview.** The picture is now converted directly at the size shown in the window (smoother scaling, less CPU with high-resolution cameras), and nothing is drawn while the app is minimized.
