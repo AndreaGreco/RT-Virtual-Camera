@@ -67,6 +67,14 @@ A single self-contained file — it bundles the .NET 10 runtime, so there's noth
 
 The app installs to `C:\Program Files\RTVirtualCamera`. Settings and logs go to `%LOCALAPPDATA%\RTVirtualCamera` (the install folder isn't writable by a standard user).
 
+### Windows warns about the installer
+
+The installer **is not signed with a Windows code signing certificate**: those cost money every year, and this is a free project. So Windows may show *"Windows protected your PC"* (SmartScreen) or *"Unknown publisher"*. That means Windows doesn't know the publisher, not that it found a virus.
+
+To continue: **More info → Run anyway**.
+
+You don't have to take the file on trust: the project is open source, so anyone can read the code, and the build attestation below proves that the MSI was built from that code. Download it only from the [Releases page](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases). If your antivirus reports a *named threat* instead, don't run the file: verify it as below and [open an issue](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/issues).
+
 ### Verify the download (optional)
 
 Releases after 1.4.0 carry a signed [build attestation](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/attestations): proof that the MSI was built by GitHub Actions from this repository's source, and not modified since. Check it with the [GitHub CLI](https://cli.github.com/):
@@ -74,8 +82,6 @@ Releases after 1.4.0 carry a signed [build attestation](https://github.com/Andre
 ```powershell
 gh attestation verify RT-VirtualCam-Setup.msi --repo AndreaGreco/RTSP-Realtime-Webcam
 ```
-
-This is not a Windows (Authenticode) signature, so SmartScreen may still show a warning.
 
 ### Uninstall
 
