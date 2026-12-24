@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>RealTimeWebCam logo</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="Background" d="M60 8 L196 8 C224.719 8 248 31.281 248 60 L248 196 C248 224.719 224.719 248 196 248 L60 248 C31.281 248 8 224.719 8 196 L8 60 C8 31.281 31.281 8 60 8 Z" fill="#101826"/>
+    <g transform="translate(-28 -4) scale(1.12)">
+      <path id="Body" d="M98 147.85 L158 147.85 C166.837 147.85 174 155.013 174 163.85 L174 187.85 C174 196.687 166.837 203.85 158 203.85 L98 203.85 C89.163 203.85 82 196.687 82 187.85 L82 163.85 C82 155.013 89.163 147.85 98 147.85 Z" fill="#eef2f6"/>
+      <circle id="Head" cx="128" cy="123.85" r="56" fill="#eef2f6" stroke="#101826" stroke-width="6" stroke-miterlimit="10"/>
+      <circle id="Lens" cx="128" cy="123.85" r="36" fill="#101826"/>
+      <circle id="Glass" cx="128" cy="123.85" r="24" fill="#1b2a3d"/>
+      <circle id="Glint" cx="118" cy="113.85" r="8" fill="#eef2f6" opacity="0.55"/>
+    </g>
+    <path id="Wave" d="M141.2 40.9 A96 96 0 0 1 211.1 110.8" fill="none" stroke="#ffb81c" stroke-width="22" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -11,7 +11,9 @@
 <link rel="alternate" hreflang="it" href="https://andreagreco.github.io/RTSP-Realtime-Webcam/it/">
 <link rel="alternate" hreflang="x-default" href="https://andreagreco.github.io/RTSP-Realtime-Webcam/">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
-<meta name="theme-color" content="#0b111b">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101826" media="(prefers-color-scheme: dark)">
 <meta name="google-site-verification" content="bSjeNea06L4xCIHnQALoi0bBr3zVHXBeHhOKnJMAV14">
 
 <meta property="og:type" content="website">
@@ -24,7 +26,13 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script>
+/* Theme: follows the browser unless the visitor picked one with the button. */
+try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+document.documentElement.classList.add('js');
+</script>
 
 <script type="application/ld+json">
 {
@@ -84,142 +92,144 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="../icon.svg" alt="" width="30" height="30">RealTimeWebCam</a>
+    <a class="brand" href="./"><img src="../icon.svg" alt="" width="36" height="36">RealTimeWebCam</a>
     <nav class="links">
       <a class="opt" href="#funzionalita">Funzionalità</a>
       <a class="opt" href="#come-funziona">Come funziona</a>
+      <a class="opt" href="#sicurezza">Sicurezza</a>
       <a class="opt" href="#faq">FAQ</a>
-      <a href="../" hreflang="en" lang="en">English</a>
-      <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam">GitHub</a>
+      <a class="quiet" href="../" hreflang="en" lang="en"><svg class="i" aria-hidden="true"><use href="../icons.svg#languages"/></svg>English</a>
+      <a class="gh" href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam"><svg class="i" aria-hidden="true"><use href="../icons.svg#code"/></svg>GitHub</a>
+      <button class="theme" type="button" id="theme" aria-label="Passa dal tema chiaro a quello scuro e viceversa" title="Passa dal tema chiaro a quello scuro e viceversa"><svg class="i moon" aria-hidden="true"><use href="../icons.svg#moon"/></svg><svg class="i sun" aria-hidden="true"><use href="../icons.svg#sun"/></svg></button>
     </nav>
   </div>
 </header>
 
 <main>
   <div class="hero wrap">
-    <img class="logo" src="../icon.svg" alt="Logo RealTimeWebCam" width="96" height="96">
-    <h1>Usa la tua <em>telecamera IP RTSP</em> come webcam su Zoom, Teams e Meet</h1>
-    <p class="lead">Una webcam virtuale gratuita e open source per Windows 11. Incolla l'URL RTSP della telecamera IP o dell'NVR e <strong>“RTSP Virtual Camera”</strong> compare in ogni app che sa scegliere una webcam.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases/latest">⬇ Scarica l'installer (MSI)</a>
-      <a class="btn" href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/blob/main/README_it.md">★ Guida su GitHub</a>
+    <div class="copy">
+      <h1>Usa la tua telecamera IP come webcam</h1>
+      <p class="lead">Incolla il suo indirizzo RTSP e “RTSP Virtual Camera” compare in Zoom, Teams, Meet e in ogni app che sa scegliere una webcam.</p>
+      <div class="cta"><a class="btn primary" href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases/latest"><svg class="i" aria-hidden="true"><use href="../icons.svg#download"/></svg>Scarica</a><a class="btn" href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam"><svg class="i" aria-hidden="true"><use href="../icons.svg#code"/></svg>Codice sorgente</a></div>
+      <p class="meta">Gratuito e open source. Solo per Windows 11.</p>
     </div>
-    <p class="meta">Windows 11 21H2+ · licenza MIT · senza account, senza cloud</p>
-  </div>
-
-  <div class="demo wrap">
-    <video src="../demo.mp4" poster="../demo-poster.jpg"
-           controls autoplay loop muted playsinline preload="metadata"
-           aria-label="Demo: una telecamera IP RTSP usata come webcam in un'app di meeting">
+    <video src="../demo.mp4" poster="../demo-poster.jpg" width="1278" height="774"
+           controls autoplay loop muted playsinline preload="metadata" aria-label="Demo: una telecamera IP RTSP usata come webcam in un'app di meeting">
       <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam">Guarda la demo su GitHub</a>
     </video>
   </div>
 
-  <section id="perche">
+  <section id="perche" class="alt">
     <div class="wrap">
       <h2>Le app di meeting non aprono un flusso RTSP</h2>
-      <p class="sub">Zoom, Microsoft Teams, Google Meet e Skype elencano solo webcam: non c'è un campo dove incollare un URL <code>rtsp://</code>. RealTimeWebCam colma il divario registrando una vera webcam virtuale di Windows alimentata dalla tua telecamera IP. Così una telecamera di sorveglianza, una PTZ, la telecamera della sala riunioni o un canale dell'NVR diventano una webcam.</p>
+      <p class="sub">Zoom, Microsoft Teams, Google Meet e Skype elencano solo webcam. RealTimeWebCam aggiunge una vera videocamera virtuale di Windows e le passa il video della tua: una telecamera di sorveglianza, una PTZ, quella della sala riunioni o un canale dell’NVR.</p>
+      <ol class="flow">
+        <li><svg class="i" aria-hidden="true"><use href="../icons.svg#cctv"/></svg><strong>Telecamera IP o NVR</strong><span>invia il video RTSP</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="../icons.svg#cpu"/></svg><strong>RealTimeWebCam</strong><span>lo decodifica sul tuo PC</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="../icons.svg#webcam"/></svg><strong>RTSP Virtual Camera</strong><span>sembra una webcam qualsiasi</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="../icons.svg#users"/></svg><strong>Zoom, Teams, Meet</strong><span>basta selezionarla</span></li>
+      </ol>
     </div>
   </section>
 
   <section id="funzionalita">
     <div class="wrap">
-      <h2>Funzionalità</h2>
-      <p class="sub">Pensato per il video in tempo reale, non per la registrazione.</p>
-      <div class="grid">
-        <div class="card"><div class="ico">⚡</div><h3>Bassa latenza</h3><p>Decodifica FFmpeg con un limite di latenza che si riallinea al live invece di accumulare ritardo.</p></div>
-        <div class="card"><div class="ico">🎮</div><h3>Decodifica su GPU</h3><p>Decodifica hardware H.264 / HEVC via Direct3D 11 (d3d11va), con ripiego automatico in software.</p></div>
-        <div class="card"><div class="ico">🌐</div><h3>Rete robusta</h3><p>UDP con ripiego automatico su TCP (o forzando l'uno o l'altro) e riconnessione automatica se il flusso cade.</p></div>
-        <div class="card"><div class="ico">📌</div><h3>Resta selezionata</h3><p>Se vuoi, la camera resta registrata anche ad app chiusa, come in OBS: Zoom e Teams la tengono nell'elenco.</p></div>
-        <div class="card"><div class="ico">🖼️</div><h3>Immagine offline personalizzata</h3><p>Mostra una tua immagine quando la telecamera non è raggiungibile, invece di un fotogramma nero.</p></div>
-        <div class="card"><div class="ico">📊</div><h3>Diagnostica dal vivo</h3><p>Fps reali ricevuti e consegnati, trasporto attivo, codec, bitrate e drift, direttamente nell'app.</p></div>
-        <div class="card"><div class="ico">📦</div><h3>Un solo MSI</h3><p>Installer self-contained con il runtime .NET incluso. Nessun driver, nessuna registrazione COM manuale.</p></div>
-        <div class="card"><div class="ico">🌍</div><h3>Multilingua</h3><p>Italiano, English, Español e Deutsch.</p></div>
+      <h2>Pensato per il video in tempo reale</h2>
+      <div class="top3">
+        <div><svg class="i" aria-hidden="true"><use href="../icons.svg#zap"/></svg><h3>Bassa latenza</h3><p>Se il flusso resta indietro, si riallinea al live invece di accumulare ritardo.</p></div>
+        <div><svg class="i" aria-hidden="true"><use href="../icons.svg#cpu"/></svg><h3>Decodifica su GPU</h3><p>H.264 e HEVC con Direct3D 11, oppure in software se non hai una GPU.</p></div>
+        <div><svg class="i" aria-hidden="true"><use href="../icons.svg#network"/></svg><h3>Non si ferma</h3><p>UDP con ripiego automatico su TCP, e si riconnette da solo se il flusso cade.</p></div>
       </div>
+      <ul class="more">
+        <li><svg class="i" aria-hidden="true"><use href="../icons.svg#pin"/></svg><div><h3>Resta selezionata</h3><p>La videocamera può restare registrata ad app chiusa, come in OBS.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="../icons.svg#package"/></svg><div><h3>Un solo installer</h3><p>Runtime .NET incluso. Nessun driver, niente da configurare a mano.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="../icons.svg#image"/></svg><div><h3>Immagine offline</h3><p>Una tua immagine quando la telecamera non è raggiungibile.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="../icons.svg#languages"/></svg><div><h3>Quattro lingue</h3><p>Italiano, English, Español e Deutsch.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="../icons.svg#activity"/></svg><div><h3>Diagnostica dal vivo</h3><p>Fps reali, trasporto, codec, bitrate e drift.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="../icons.svg#app-window"/></svg><div><h3>Vista dal vivo</h3><p>Vedi cosa sta inviando la webcam virtuale mentre è attiva.</p></div></li>
+      </ul>
     </div>
   </section>
 
-  <section id="come-funziona">
-    <div class="wrap">
-      <h2>Come funziona</h2>
-      <p class="sub">Tre passi, circa un minuto.</p>
-      <div class="flow">
-        <span>Telecamera IP / NVR</span><i>→ RTSP →</i><span>RealTimeWebCam</span><i>→</i><span>“RTSP Virtual Camera”</span><i>→</i><span>Zoom · Teams · Meet</span>
-      </div>
+  <section id="come-funziona" class="alt">
+    <div class="wrap split">
+      <div><h2>Pronto in circa un minuto</h2><p class="sub">Nessun driver e niente riga di comando.</p></div>
       <ol class="steps">
-        <li><strong>Installa</strong>Scarica ed esegui <code>RT-VirtualCam-Setup.msi</code>: registra tutto da solo.</li>
-        <li><strong>Incolla l'URL RTSP</strong>Per esempio <code>rtsp://192.168.1.10:554/stream</code>, poi premi <em>Start Preview</em> per controllare l'immagine.</li>
-        <li><strong>Avvia la camera virtuale</strong>Premi <em>Start VCam</em> e scegli “RTSP Virtual Camera” nella tua app di meeting.</li>
+        <li><h3>Installa</h3><p>Esegui <code>RT-VirtualCam-Setup.msi</code>: registra tutto da solo.</p></li>
+        <li><h3>Incolla l’indirizzo RTSP</h3><p>Per esempio <code>rtsp://192.168.1.10:554/stream</code>. Premi <em>Start Preview</em> per controllare l’immagine.</p></li>
+        <li><h3>Avvia la videocamera</h3><p>Premi <em>Start VCam</em>, poi scegli “RTSP Virtual Camera” nella tua app di meeting.</p></li>
       </ol>
     </div>
   </section>
 
-  <section id="requisiti">
-    <div class="wrap">
-      <h2>Requisiti</h2>
-      <div class="req">
-        <div class="card">
-          <h3>Il tuo PC</h3>
-          <ul>
-            <li><strong>Windows 11</strong> 21H2 o successivo (x64)</li>
-            <li>Non Windows 10: manca l'API <code>MFCreateVirtualCamera</code></li>
-            <li>La GPU è facoltativa: funziona anche la decodifica software</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>La tua telecamera</h3>
-          <ul>
-            <li>Qualsiasi sorgente <strong>RTSP</strong>: telecamere IP, NVR, media server come MediaMTX</li>
-            <li>Video H.264 o HEVC</li>
-            <li>Consiglio: codifica a bassa latenza, niente B-frame, keyframe ogni ~1 s</li>
-          </ul>
-        </div>
+  <section id="sicurezza" class="deep">
+    <div class="wrap split">
+      <div><h2>Codice aperto che puoi controllare</h2><p class="sub">Niente virus, spyware o telemetria. L’unica connessione che apre è verso l’indirizzo della telecamera che inserisci tu.</p></div>
+      <div>
+        <ul class="points">
+          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#eye-off"/></svg><div><h3>Il video resta sul tuo PC</h3><p>Niente account, cloud o pubblicità. Anche le impostazioni restano sul tuo computer.</p></div></li>
+          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#code"/></svg><div><h3>Il codice è pubblico</h3><p>Puoi leggerlo, compilarlo o modificarlo: è <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam">su GitHub</a> con licenza MIT.</p></div></li>
+          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#badge-check"/></svg><div><h3>L’installer si può verificare</h3><p>Le release successive alla 1.4.0 hanno un’attestazione firmata da GitHub che prova che sono state compilate da questo codice. <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/blob/main/README_it.md#verificare-il-download-opzionale">Come verificarla</a></p></div></li>
+        </ul>
+        <div class="note"><h3>Windows può mostrare un avviso sull’installer</h3><p>Non è firmato con un certificato Windows a pagamento, quindi SmartScreen può dire “PC protetto da Windows”. Significa che l’autore è sconosciuto, non che è stato trovato un virus. Scegli <em>Ulteriori informazioni</em>, poi <em>Esegui comunque</em>.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="faq">
+  <section id="requisiti">
+    <div class="wrap split">
+      <div><h2>Cosa ti serve</h2><p class="sub">Quasi tutte le telecamere IP parlano già RTSP.</p></div>
+      <dl class="specs">
+        <div><dt>Windows</dt><dd>Windows 11 21H2 o successivo, 64 bit. Windows 10 non supporta le videocamere virtuali.</dd></div>
+        <div><dt>Grafica</dt><dd>La GPU è facoltativa: funziona anche la decodifica software.</dd></div>
+        <div><dt>Telecamera</dt><dd>Qualsiasi sorgente RTSP: telecamere IP, NVR o un server come MediaMTX.</dd></div>
+        <div><dt>Video</dt><dd>H.264 o HEVC. Meglio con codifica a bassa latenza, senza B-frame e con un keyframe al secondo.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="faq" class="line">
+    <div class="wrap split">
+      <div><h2>Domande frequenti</h2><p class="sub">Altre risposte nella <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/blob/main/README_it.md#troubleshooting">guida alla risoluzione dei problemi</a> su GitHub.</p></div>
+      <div class="faq">
+        <details open><summary>Posso usare una telecamera IP come webcam su Zoom o Teams?<svg class="i" aria-hidden="true"><use href="../icons.svg#chevron-down"/></svg></summary><p>Non direttamente: Zoom, Teams, Meet e Skype elencano solo webcam e non sanno aprire un indirizzo RTSP. RealTimeWebCam registra una webcam virtuale chiamata “RTSP Virtual Camera”, alimentata dal tuo flusso, che selezioni come tutte le altre.</p></details>
+        <details><summary>Funziona su Windows 10?<svg class="i" aria-hidden="true"><use href="../icons.svg#chevron-down"/></svg></summary><p>No. Si basa sull’API <code>MFCreateVirtualCamera</code> di Windows 11 (21H2 o successivo), che su Windows 10 non esiste.</p></details>
+        <details><summary>È gratuito?<svg class="i" aria-hidden="true"><use href="../icons.svg#chevron-down"/></svg></summary><p>Sì, gratuito e open source con licenza MIT. Niente account, cloud o watermark.</p></details>
+        <details><summary>Dove trovo l’indirizzo RTSP della mia telecamera?<svg class="i" aria-hidden="true"><use href="../icons.svg#chevron-down"/></svg></summary><p>Nel manuale o nell’interfaccia web della telecamera. Di solito ha la forma <code>rtsp://192.168.1.10:554/stream</code>, a volte con nome utente e password.</p></details>
+        <details><summary>Posso usare come sorgente una webcam USB di un altro PC?<svg class="i" aria-hidden="true"><use href="../icons.svg#chevron-down"/></svg></summary><p>Sì, pubblicandola prima come flusso RTSP, per esempio con FFmpeg e MediaMTX. Vedi <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/blob/main/DEVELOPMENT.md#create-an-rtsp-source-from-a-usb-webcam">la guida per sviluppatori</a>.</p></details>
+        <details><summary>Il video è in ritardo o vedo un’immagine di riserva: cosa faccio?<svg class="i" aria-hidden="true"><use href="../icons.svg#chevron-down"/></svg></summary><p>Verifica che l’indirizzo RTSP sia raggiungibile dal PC Windows, poi guarda le statistiche nell’app: gli fps ricevuti devono essere pari a quelli reali della telecamera. Su reti con perdite spesso aiuta forzare <em>TCP</em> in <em>Impostazioni → Rete</em>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt final">
     <div class="wrap">
-      <h2>Domande frequenti</h2>
-      <details open>
-        <summary>Posso usare una telecamera IP come webcam su Zoom o Teams?</summary>
-        <p>Non direttamente: Zoom, Teams, Meet e Skype elencano solo webcam e non sanno aprire un URL RTSP. RealTimeWebCam registra una webcam virtuale chiamata “RTSP Virtual Camera” alimentata dal tuo flusso RTSP, che queste app possono scegliere come una webcam normale.</p>
-      </details>
-      <details>
-        <summary>Funziona su Windows 10?</summary>
-        <p>No. Si basa sull'API <code>MFCreateVirtualCamera</code> di Windows 11 (21H2 o successivo), che su Windows 10 non esiste.</p>
-      </details>
-      <details>
-        <summary>È gratuito?</summary>
-        <p>Sì: gratuito e open source con licenza MIT. Niente account, niente cloud, niente watermark.</p>
-      </details>
-      <details>
-        <summary>Dove trovo l'URL RTSP della mia telecamera?</summary>
-        <p>Nel manuale o nell'interfaccia web della telecamera. Di solito ha la forma <code>rtsp://192.168.1.10:554/stream</code>, a volte con nome utente e password.</p>
-      </details>
-      <details>
-        <summary>Posso usare come sorgente una webcam USB collegata a un altro PC?</summary>
-        <p>Sì, pubblicandola prima come flusso RTSP (ad esempio con FFmpeg e MediaMTX). Vedi <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/blob/main/DEVELOPMENT.md#create-an-rtsp-source-from-a-usb-webcam">la guida per sviluppatori</a>.</p>
-      </details>
-      <details>
-        <summary>Il video è in ritardo o la camera mostra un'immagine di riserva: cosa faccio?</summary>
-        <p>Verifica che l'URL RTSP sia raggiungibile dal PC Windows, poi guarda le statistiche nell'app: gli fps ricevuti devono essere pari al framerate reale della telecamera. Su reti con perdite spesso aiuta forzare <em>TCP</em> in <em>Impostazioni → Rete</em>. Altro nella <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/blob/main/README_it.md#troubleshooting">guida alla risoluzione dei problemi</a>.</p>
-      </details>
+      <img src="../icon.svg" alt="" width="64" height="64">
+      <div><h2>Porta la tua telecamera nella prossima riunione</h2><p>Un installer, nessun account.</p></div>
+      <div class="cta"><a class="btn primary" href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases/latest"><svg class="i" aria-hidden="true"><use href="../icons.svg#download"/></svg>Scarica</a><a class="btn" href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam"><svg class="i" aria-hidden="true"><use href="../icons.svg#code"/></svg>Codice sorgente</a></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© Andrea Greco · licenza MIT · basato su <a href="https://github.com/smourier/VCamSample">VCamSample</a> di Simon Mourier</span>
-    <span>
-      <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases">Release</a> ·
-      <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/blob/main/CHANGELOG.md">Changelog</a> ·
-      <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/issues">Segnalazioni</a> ·
-      <a href="../" hreflang="en">English</a>
-    </span>
+    <span>© Andrea Greco. Licenza MIT. Basato su <a href="https://github.com/smourier/VCamSample">VCamSample</a> di Simon Mourier.</span>
+    <nav>
+      <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases">Release</a>
+      <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/issues">Segnalazioni</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
   </div>
 </footer>
 
+<script>
+document.getElementById('theme').addEventListener('click', function () {
+  var root = document.documentElement;
+  var now = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = now === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+});
+</script>
 </body>
 </html>

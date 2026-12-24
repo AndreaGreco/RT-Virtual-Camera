@@ -1,14 +1,17 @@
-<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
-<rect x="8" y="8" width="240" height="240" rx="52" fill="#101826"/>
-<rect x="54" y="150" width="92" height="60" rx="16" fill="#eef2f6"/>
-<circle cx="130" cy="128" r="62" fill="#eef2f6"/>
-<circle cx="130" cy="128" r="62" fill="none" stroke="#101826" stroke-width="6"/>
-<circle cx="130" cy="128" r="40" fill="#101826"/>
-<circle cx="130" cy="128" r="27" fill="#1b2a3d"/>
-<circle cx="118" cy="116" r="9" fill="#eef2f6" opacity="0.55"/>
-<g fill="none" stroke="#38d9c9" stroke-width="9" stroke-linecap="round">
-<path d="M 176 84 A 66 66 0 0 1 200 128"/>
-<path d="M 190 66 A 92 92 0 0 1 222 128"/>
-<path d="M 204 48 A 118 118 0 0 1 244 128"/>
-</g>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>RealTimeWebCam logo</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="Background" d="M60 8 L196 8 C224.719 8 248 31.281 248 60 L248 196 C248 224.719 224.719 248 196 248 L60 248 C31.281 248 8 224.719 8 196 L8 60 C8 31.281 31.281 8 60 8 Z" fill="#101826"/>
+    <g>
+      <path id="Body" d="M98 147.85 L158 147.85 C166.837 147.85 174 155.013 174 163.85 L174 187.85 C174 196.687 166.837 203.85 158 203.85 L98 203.85 C89.163 203.85 82 196.687 82 187.85 L82 163.85 C82 155.013 89.163 147.85 98 147.85 Z" fill="#eef2f6"/>
+      <circle id="Head" cx="128" cy="123.85" r="56" fill="#eef2f6" stroke="#101826" stroke-width="6" stroke-miterlimit="10"/>
+      <circle id="Lens" cx="128" cy="123.85" r="36" fill="#101826"/>
+      <circle id="Glass" cx="128" cy="123.85" r="24" fill="#1b2a3d"/>
+      <circle id="Glint" cx="118" cy="113.85" r="8" fill="#eef2f6" opacity="0.55"/>
+    </g>
+    <path id="Wave_1" data-name="Wave 1" d="M146.12 56.19 C170.272 62.664 189.136 81.528 195.61 105.68" fill="none" stroke="#ffb81c" stroke-width="9" stroke-linecap="round" stroke-miterlimit="10"/>
+    <path id="Wave_2" data-name="Wave 2" d="M150.78 38.8 C181.145 46.938 204.862 70.655 213 101.02" fill="none" stroke="#ffb81c" stroke-width="9" stroke-linecap="round" stroke-miterlimit="10"/>
+    <path id="Wave_3" data-name="Wave 3" d="M155.43 21.41 C192.014 31.211 220.589 59.786 230.39 96.37" fill="none" stroke="#ffb81c" stroke-width="9" stroke-linecap="round" stroke-miterlimit="10"/>
+  </g>
 </svg>
