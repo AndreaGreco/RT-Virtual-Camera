@@ -862,10 +862,12 @@ namespace RTVirtualCamera
         // (Settings.PersistentCameraConfig), to tell whether a re-attach must restart it.
         // The URL is left out: the Frame Server only uses the geometry/fps/overlay and the
         // offline image path (fixed per user; the file itself is re-checked live).
+        // "v2": cameras left registered by older versions carry the real URL (maybe with
+        // credentials) in their attributes; the changed key restarts them once to replace it.
         private static string PersistentConfigKey(VCamConfig config)
         {
             return string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                "{0}x{1}@{2}/{3};overlay={4};image={5}",
+                "v2;{0}x{1}@{2}/{3};overlay={4};image={5}",
                 config.Width, config.Height, config.FpsNum, config.FpsDen, config.Overlay,
                 OfflineImage.TargetPath);
         }
