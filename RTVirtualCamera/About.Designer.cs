@@ -114,7 +114,7 @@ namespace RTVirtualCamera
             githubLink.Size = new System.Drawing.Size(220, 15);
             githubLink.TabIndex = 6;
             githubLink.TabStop = true;
-            githubLink.Text = "github.com/AndreaGreco/RealTimeWebCam";
+            githubLink.Text = "github.com/AndreaGreco/RTSP-Realtime-Webcam";
             githubLink.LinkClicked += GithubLink_LinkClicked;
             //
             // closeButton

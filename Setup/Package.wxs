@@ -41,9 +41,9 @@
 
 		<!-- Settings > Apps / Programs and Features links. -->
 		<Property Id="ARPCOMMENTS" Value="!(loc.ArpComments)" />
-		<Property Id="ARPURLINFOABOUT" Value="https://github.com/AndreaGreco/RealTimeWebCam" />
-		<Property Id="ARPHELPLINK" Value="https://github.com/AndreaGreco/RealTimeWebCam/issues" />
-		<Property Id="ARPURLUPDATEINFO" Value="https://github.com/AndreaGreco/RealTimeWebCam/releases/latest" />
+		<Property Id="ARPURLINFOABOUT" Value="https://github.com/AndreaGreco/RTSP-Realtime-Webcam" />
+		<Property Id="ARPHELPLINK" Value="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/issues" />
+		<Property Id="ARPURLUPDATEINFO" Value="https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases/latest" />
 
 		<!-- Icon shown in Settings > Apps / Programs and Features. Shortcuts below
 		     don't need this: a Shortcut whose Target is the .exe directly picks up

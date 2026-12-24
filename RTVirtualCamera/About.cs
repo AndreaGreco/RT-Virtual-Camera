@@ -7,7 +7,7 @@ namespace RTVirtualCamera
 {
     public partial class About : Form
     {
-        private const string ProjectUrl = "https://github.com/AndreaGreco/RealTimeWebCam";
+        private const string ProjectUrl = "https://github.com/AndreaGreco/RTSP-Realtime-Webcam";
 
         public About()
         {

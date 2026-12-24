@@ -192,11 +192,11 @@ First stable release. The receive pipeline is now a single, tunable FFmpeg user-
 - `PAUSED→RUNNING` transition (`SetStreamState`) returning `E_POINTER`.
 - Memory leak on Stop/Start cycle.
 
-[1.3.0]: https://github.com/AndreaGreco/RealTimeWebCam/compare/1.2.1...1.3.0
-[1.2.1]: https://github.com/andrea-greco/RealTimeWebCam/compare/1.2.0...1.2.1
-[1.2.0]: https://github.com/andrea-greco/RealTimeWebCam/compare/1.1.0...1.2.0
-[1.1.0]: https://github.com/andrea-greco/RealTimeWebCam/compare/1.0.1...1.1.0
-[1.0.1]: https://github.com/andrea-greco/RealTimeWebCam/compare/1.0.0...1.0.1
-[1.0.0]: https://github.com/andrea-greco/RealTimeWebCam/compare/0.2.0...1.0.0
-[0.2.0]: https://github.com/andrea-greco/RealTimeWebCam/compare/0.1.0...0.2.0
-[0.1.0]: https://github.com/andrea-greco/RealTimeWebCam/releases/tag/0.1.0
+[1.3.0]: https://github.com/AndreaGreco/RTSP-Realtime-Webcam/compare/1.2.1...1.3.0
+[1.2.1]: https://github.com/AndreaGreco/RTSP-Realtime-Webcam/compare/1.2.0...1.2.1
+[1.2.0]: https://github.com/AndreaGreco/RTSP-Realtime-Webcam/compare/1.1.0...1.2.0
+[1.1.0]: https://github.com/AndreaGreco/RTSP-Realtime-Webcam/compare/1.0.1...1.1.0
+[1.0.1]: https://github.com/AndreaGreco/RTSP-Realtime-Webcam/compare/1.0.0...1.0.1
+[1.0.0]: https://github.com/AndreaGreco/RTSP-Realtime-Webcam/compare/0.2.0...1.0.0
+[0.2.0]: https://github.com/AndreaGreco/RTSP-Realtime-Webcam/compare/0.1.0...0.2.0
+[0.1.0]: https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases/tag/0.1.0

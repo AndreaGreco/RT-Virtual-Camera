@@ -4,13 +4,13 @@
 
 **Turn any RTSP / IP camera into a virtual webcam for Zoom, Teams, Meet and Skype on Windows 11.**
 
-[![Build](https://github.com/AndreaGreco/RealTimeWebCam/actions/workflows/msbuild.yml/badge.svg)](https://github.com/AndreaGreco/RealTimeWebCam/actions/workflows/msbuild.yml)
-[![Latest release](https://img.shields.io/github/v/release/AndreaGreco/RealTimeWebCam?label=release)](https://github.com/AndreaGreco/RealTimeWebCam/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/AndreaGreco/RealTimeWebCam/total)](https://github.com/AndreaGreco/RealTimeWebCam/releases)
+[![Build](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/actions/workflows/msbuild.yml/badge.svg)](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/actions/workflows/msbuild.yml)
+[![Latest release](https://img.shields.io/github/v/release/AndreaGreco/RTSP-Realtime-Webcam?label=release)](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/AndreaGreco/RTSP-Realtime-Webcam/total)](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Windows 11](https://img.shields.io/badge/Windows-11%2021H2%2B-0078D6?logo=windows&logoColor=white)](#requirements)
 
-### ⬇️ [**Download the installer**](https://github.com/AndreaGreco/RealTimeWebCam/releases/latest) &nbsp;·&nbsp; 🇮🇹 [Italiano](README_it.md) &nbsp;·&nbsp; 🛠️ [Building from source](DEVELOPMENT.md)
+### ⬇️ [**Download the installer**](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases/latest) &nbsp;·&nbsp; 🇮🇹 [Italiano](README_it.md) &nbsp;·&nbsp; 🛠️ [Building from source](DEVELOPMENT.md)
 
 </div>
 
@@ -57,7 +57,7 @@ Free and open source, single self-contained MSI, no account and no cloud.
 
 ## Install (MSI)
 
-### ⬇️ [**Download `RT-VirtualCam-Setup.msi`**](https://github.com/AndreaGreco/RealTimeWebCam/releases/latest)
+### ⬇️ [**Download `RT-VirtualCam-Setup.msi`**](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases/latest)
 
 A single self-contained file — it bundles the .NET 10 runtime, so there's nothing else to install first.
 
@@ -137,7 +137,7 @@ Planned, not implemented yet:
 - [ ] **Multiple RTSP sources** — configure several streams and switch between them from the app.
 - [ ] **Install without administrator rights** — a per-user install that needs no elevation.
 
-Ideas, bug reports and camera-compatibility notes are welcome — open an [issue](https://github.com/AndreaGreco/RealTimeWebCam/issues).
+Ideas, bug reports and camera-compatibility notes are welcome — open an [issue](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/issues).
 
 ---
 

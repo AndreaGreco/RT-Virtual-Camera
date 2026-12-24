@@ -1,16 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://andreagreco.github.io/RTSP-Realtime-Webcam/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andreagreco.github.io/RTSP-Realtime-Webcam/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://andreagreco.github.io/RTSP-Realtime-Webcam/it/"/>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://andreagreco.github.io/RTSP-Realtime-Webcam/it/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andreagreco.github.io/RTSP-Realtime-Webcam/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://andreagreco.github.io/RTSP-Realtime-Webcam/it/"/>
     <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>
