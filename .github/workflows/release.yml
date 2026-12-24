@@ -6,9 +6,7 @@ on:
       - '*.*.*'
 
 permissions:
-  contents: write
-  id-token: write       # OIDC token for the short-lived Sigstore signing certificate
-  attestations: write   # store the build provenance attestation in this repository
+  contents: read   # each job below adds only what it needs
 
 env:
   # RTCamNative pulls FFmpeg (LGPL) via vcpkg; cache built packages in the GitHub
@@ -16,24 +14,26 @@ env:
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
 
 jobs:
-  release:
+  build:
     runs-on: windows-latest
+    outputs:
+      changes: ${{ steps.changelog.outputs.changes }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0        # git describe ha bisogno della storia completa per il versioning
           submodules: recursive # external/vcpkg is a submodule; required for the FFmpeg engine
 
       - name: Add MSBuild to PATH
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce # v2
 
       - name: Bootstrap vcpkg
         shell: cmd
         run: .\external\vcpkg\bootstrap-vcpkg.bat -disableMetrics
 
       - name: Export GitHub Actions cache env for vcpkg
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             core.exportVariable('ACTIONS_CACHE_URL', process.env.ACTIONS_CACHE_URL || '');
@@ -59,24 +59,59 @@ jobs:
           "path=$($msi.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "sha=$sha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
-      # Signed proof that this exact MSI was built by this workflow from this commit.
-      # Check with: gh attestation verify RT-VirtualCam-Setup.msi --repo <owner>/<repo>
-      - name: Attest build provenance
-        uses: actions/attest@v4
+      - name: Upload MSI
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          subject-path: ${{ steps.msi.outputs.path }}
+          name: msi
+          if-no-files-found: error
+          path: |
+            ${{ steps.msi.outputs.path }}
+            ${{ steps.msi.outputs.sha }}
 
       - name: Extract changelog section
         id: changelog
-        uses: mindsers/changelog-reader-action@v2
+        uses: mindsers/changelog-reader-action@1faaf50aa09d5793d9a100819973df801febfb31 # v2
         with:
           version: ${{ github.ref_name }}
           path: CHANGELOG.md
 
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+  # Signed proof that this exact MSI was built by this workflow from this commit.
+  # Separate job: no build step or third-party action runs with the signing permissions.
+  # Check with: gh attestation verify RT-VirtualCam-Setup.msi --repo <owner>/<repo>
+  attest:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write       # OIDC token for the short-lived Sigstore signing certificate
+      attestations: write   # store the attestation in this repository
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
+          name: msi
+          path: dist
+
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: dist/RT-VirtualCam-Setup.msi
+
+  publish:
+    needs: [build, attest]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # create the release
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: msi
+          path: dist
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          fail_on_unmatched_files: true
           files: |
-            ${{ steps.msi.outputs.path }}
-            ${{ steps.msi.outputs.sha }}
-          body: ${{ steps.changelog.outputs.changes }}
+            dist/RT-VirtualCam-Setup.msi
+            dist/RT-VirtualCam-Setup.msi.sha256
+          body: ${{ needs.build.outputs.changes }}
