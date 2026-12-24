@@ -73,7 +73,9 @@ The installer **is not signed with a Windows code signing certificate**: those c
 
 To continue: **More info → Run anyway**.
 
-You don't have to take the file on trust: the project is open source, so anyone can read the code, and the build attestation below proves that the MSI was built from that code. Download it only from the [Releases page](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases). If your antivirus reports a *named threat* instead, don't run the file: verify it as below and [open an issue](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/issues).
+**The app is safe: it contains no viruses, no spyware and nothing that steals your data.** It has no telemetry, ads or accounts. The only connection it opens is to the camera address you enter, and your settings stay on your PC.
+
+You don't have to take my word for it: the project is open source, so anyone can read the code, and the build attestation below proves that the MSI was built from that code. Download it only from the [Releases page](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases). If your antivirus reports a *named threat* instead, don't run the file: verify it as below and [open an issue](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/issues).
 
 ### Verify the download (optional)
 

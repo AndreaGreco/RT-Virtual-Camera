@@ -73,7 +73,9 @@ L'installer **non è firmato con un certificato di firma per Windows**: costa og
 
 Per procedere: **Ulteriori informazioni → Esegui comunque**.
 
-Non devi fidarti sulla parola: il progetto è open source, quindi chiunque può leggere il codice, e l'attestazione di build qui sotto prova che l'MSI è stato compilato da quel codice. Scaricalo solo dalla [pagina Releases](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases). Se invece l'antivirus segnala una *minaccia con un nome preciso*, non eseguire il file: verificalo come qui sotto e [apri una segnalazione](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/issues).
+**L'app è sicura: non contiene virus, spyware o altro che rubi i tuoi dati.** Non ha telemetria, pubblicità o account. L'unica connessione che apre è verso l'indirizzo della telecamera che inserisci tu, e le impostazioni restano sul tuo PC.
+
+Non devi fidarti della mia parola: il progetto è open source, quindi chiunque può leggere il codice, e l'attestazione di build qui sotto prova che l'MSI è stato compilato da quel codice. Scaricalo solo dalla [pagina Releases](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/releases). Se invece l'antivirus segnala una *minaccia con un nome preciso*, non eseguire il file: verificalo come qui sotto e [apri una segnalazione](https://github.com/AndreaGreco/RTSP-Realtime-Webcam/issues).
 
 ### Verificare il download (opzionale)
 
